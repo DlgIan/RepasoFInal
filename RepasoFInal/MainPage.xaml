@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RepasoFInal.MainPage"
+             Title="Añadir artículo"
+             BackgroundColor="#F4F7F2">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+            <Label Text="Inventario del supermercado"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#183A2B" />
+            <Label Text="Registra productos y guárdalos en su categoría."
+                   FontSize="15"
+                   TextColor="#617167" />
+            <Border Padding="20" Stroke="#DCE6DC" StrokeThickness="1" BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Nuevo artículo" FontSize="20" FontAttributes="Bold" TextColor="#183A2B" />
+                    <Label Text="Nombre" FontAttributes="Bold" TextColor="#38483D" />
+                    <Entry x:Name="NameEntry" Placeholder="Ej. Manzanas" ClearButtonVisibility="WhileEditing" />
+                    <Label Text="Categoría" FontAttributes="Bold" TextColor="#38483D" />
+                    <Picker x:Name="CategoryPicker" Title="Selecciona una categoría" />
+                    <Label Text="Cantidad" FontAttributes="Bold" TextColor="#38483D" />
+                    <Entry x:Name="QuantityEntry" Placeholder="Ej. 12" Keyboard="Numeric" />
+                    <Button Text="Agregar al inventario"
+                            Clicked="OnAddClicked"
+                            BackgroundColor="#237A4B"
+                            TextColor="White"
+                            CornerRadius="12"
+                            HeightRequest="50" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

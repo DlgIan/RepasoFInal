@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RepasoFInal.CategoryPage"
+             BackgroundColor="#F4F7F2">
+    <Grid Padding="20" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16">
+        <VerticalStackLayout Spacing="4">
+            <Label x:Name="PageHeading" FontSize="26" FontAttributes="Bold" TextColor="#183A2B" />
+            <Label Text="Artículos guardados en esta categoría" FontSize="14" TextColor="#617167" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,110" Padding="14,12" BackgroundColor="#237A4B">
+            <Label Text="Nombre" FontAttributes="Bold" TextColor="White" />
+            <Label Grid.Column="1" Text="Cantidad" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="End" />
+        </Grid>
+
+        <CollectionView x:Name="ItemsCollection" Grid.Row="2" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="Todavía no hay artículos" FontSize="17" FontAttributes="Bold" TextColor="#617167" HorizontalTextAlignment="Center" />
+                    <Label Text="Añade uno desde la página principal." FontSize="14" TextColor="#617167" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,110" Padding="14,14" BackgroundColor="White" Margin="0,0,0,6">
+                        <Label Text="{Binding Name}" TextColor="#25372B" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="{Binding Quantity}" TextColor="#25372B" HorizontalTextAlignment="End" VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="3" Text="Borrar esta tabla"
+                Clicked="OnDeleteCategoryClicked"
+                BackgroundColor="#B93838"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="50" />
+    </Grid>
+</ContentPage>
